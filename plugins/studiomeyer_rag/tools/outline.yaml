@@ -1,0 +1,42 @@
+identity:
+  name: outline
+  author: studiomeyer
+  label:
+    en_US: Get document outline
+description:
+  human:
+    en_US: Retrieve a document outline for the requested revision.
+  llm: Retrieve a document outline for the requested revision.
+parameters:
+- name: documentId
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Document ID
+  human_description:
+    en_US: Document UUID.
+  llm_description: Document UUID.
+- name: revisionId
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Revision ID
+  human_description:
+    en_US: Document revision UUID.
+  llm_description: Document revision UUID.
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object for additional fields in the documented tool schema (for example nested
+      metadata or derivedFrom where supported). Explicit fields override matching JSON keys.
+  llm_description: Optional JSON object for additional fields in the documented tool schema (for example
+    nested metadata or derivedFrom where supported). Explicit fields override matching JSON keys.
+extra:
+  python:
+    source: tools/outline.py

@@ -1,0 +1,33 @@
+identity:
+  name: nex_guide
+  author: studiomeyer
+  label:
+    en_US: Read Memory guide
+description:
+  human:
+    en_US: Get the server guide for using the knowledge graph and memory tools.
+  llm: Get the server guide for using the knowledge graph and memory tools.
+parameters:
+- name: topic
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Topic
+  human_description:
+    en_US: Guide topic, such as quickstart or writing.
+  llm_description: Guide topic, such as quickstart or writing.
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object containing the exact MCP arguments documented by the Memory server guide.
+      Explicit fields override matching JSON keys. No required server fields are assumed.
+  llm_description: Optional JSON object containing the exact MCP arguments documented by the Memory server
+    guide. Explicit fields override matching JSON keys. No required server fields are assumed.
+extra:
+  python:
+    source: tools/nex_guide.py

@@ -1,0 +1,51 @@
+identity:
+  name: status
+  author: studiomeyer
+  label:
+    en_US: Get archive status
+description:
+  human:
+    en_US: Get the status of a document, job, or operation.
+  llm: Get the status of a document, job, or operation.
+parameters:
+- name: documentId
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Document ID
+  human_description:
+    en_US: Document UUID.
+  llm_description: Document UUID.
+- name: jobId
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Job ID
+  human_description:
+    en_US: Job UUID.
+  llm_description: Job UUID.
+- name: operationId
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Operation ID
+  human_description:
+    en_US: Operation UUID.
+  llm_description: Operation UUID.
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object for additional fields in the documented tool schema (for example nested
+      metadata or derivedFrom where supported). Explicit fields override matching JSON keys.
+  llm_description: Optional JSON object for additional fields in the documented tool schema (for example
+    nested metadata or derivedFrom where supported). Explicit fields override matching JSON keys.
+extra:
+  python:
+    source: tools/status.py

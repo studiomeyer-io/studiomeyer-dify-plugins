@@ -1,0 +1,24 @@
+identity:
+  name: nex_session_end
+  author: studiomeyer
+  label:
+    en_US: End a Memory session
+description:
+  human:
+    en_US: Close the specified Memory conversation using its documented session arguments.
+  llm: Close the specified Memory conversation using its documented session arguments.
+parameters:
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object containing the exact MCP arguments documented by the Memory server guide.
+      Explicit fields override matching JSON keys. No required server fields are assumed.
+  llm_description: Optional JSON object containing the exact MCP arguments documented by the Memory server
+    guide. Explicit fields override matching JSON keys. No required server fields are assumed.
+extra:
+  python:
+    source: tools/nex_session_end.py

@@ -1,0 +1,35 @@
+version: 0.1.0
+type: plugin
+author: studiomeyer
+name: studiomeyer_memory
+label:
+  en_US: StudioMeyer Memory
+description:
+  en_US: Search and maintain a persistent knowledge graph of facts, relationships, decisions and learnings.
+icon: icon.svg
+tags:
+- search
+- productivity
+created_at: '2026-12-25T00:00:00Z'
+repo: https://github.com/studiomeyer-io/studiomeyer-dify-plugins
+contact: hello@studiomeyer.io
+network:
+  domains:
+  - memory.studiomeyer.io
+privacy: PRIVACY.md
+resource:
+  memory: 268435456
+  permission: {}
+plugins:
+  tools:
+  - provider/studiomeyer_memory.yaml
+meta:
+  version: 0.0.1
+  minimum_dify_version: 1.21.1
+  arch:
+  - amd64
+  - arm64
+  runner:
+    language: python
+    version: '3.12'
+    entrypoint: main

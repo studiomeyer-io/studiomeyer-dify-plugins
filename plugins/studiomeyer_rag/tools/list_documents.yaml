@@ -1,0 +1,124 @@
+identity:
+  name: list_documents
+  author: studiomeyer
+  label:
+    en_US: List documents
+description:
+  human:
+    en_US: List archive documents with optional filters and cursor pagination.
+  llm: List archive documents with optional filters and cursor pagination.
+parameters:
+- name: limit
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Limit
+  human_description:
+    en_US: Maximum number of results.
+  llm_description: Maximum number of results.
+  precision: 0
+  min: 1
+  max: 100
+- name: cursor
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Cursor
+  human_description:
+    en_US: Cursor returned by the previous list call.
+  llm_description: Cursor returned by the previous list call.
+- name: collection
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Collection
+  human_description:
+    en_US: Archive collection.
+  llm_description: Archive collection.
+- name: project
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Project
+  human_description:
+    en_US: Project associated with the documents.
+  llm_description: Project associated with the documents.
+- name: status
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Status
+  human_description:
+    en_US: Document status filter.
+  llm_description: Document status filter.
+- name: sourceStatus
+  type: select
+  required: false
+  form: llm
+  label:
+    en_US: Source status
+  human_description:
+    en_US: Source status filter.
+  llm_description: Source status filter.
+  options:
+  - value: active
+    label:
+      en_US: active
+  - value: draft
+    label:
+      en_US: draft
+  - value: candidate
+    label:
+      en_US: candidate
+  - value: historical
+    label:
+      en_US: historical
+  - value: superseded
+    label:
+      en_US: superseded
+  - value: archived
+    label:
+      en_US: archived
+  - value: deprecated
+    label:
+      en_US: deprecated
+  - value: unknown
+    label:
+      en_US: unknown
+- name: since
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Since
+  human_description:
+    en_US: since. Use an ISO 8601 UTC timestamp ending in Z.
+  llm_description: since. Use an ISO 8601 UTC timestamp ending in Z.
+- name: until
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Until
+  human_description:
+    en_US: until. Use an ISO 8601 UTC timestamp ending in Z.
+  llm_description: until. Use an ISO 8601 UTC timestamp ending in Z.
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object for additional fields in the documented tool schema (for example nested
+      metadata or derivedFrom where supported). Explicit fields override matching JSON keys.
+  llm_description: Optional JSON object for additional fields in the documented tool schema (for example
+    nested metadata or derivedFrom where supported). Explicit fields override matching JSON keys.
+extra:
+  python:
+    source: tools/list_documents.py

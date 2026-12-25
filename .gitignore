@@ -1,0 +1,14 @@
+.local/
+reference/
+dist/
+RESULT.md
+.env
+.env.*
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.log
+*.difypkg

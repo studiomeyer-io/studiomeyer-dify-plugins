@@ -1,0 +1,24 @@
+identity:
+  name: nex_learn
+  author: studiomeyer
+  label:
+    en_US: Store a learning
+description:
+  human:
+    en_US: Store a reusable learning or lesson. Supply the documented learning fields in Arguments.
+  llm: Store a reusable learning or lesson. Supply the documented learning fields in Arguments.
+parameters:
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object containing the exact MCP arguments documented by the Memory server guide.
+      Explicit fields override matching JSON keys. No required server fields are assumed.
+  llm_description: Optional JSON object containing the exact MCP arguments documented by the Memory server
+    guide. Explicit fields override matching JSON keys. No required server fields are assumed.
+extra:
+  python:
+    source: tools/nex_learn.py

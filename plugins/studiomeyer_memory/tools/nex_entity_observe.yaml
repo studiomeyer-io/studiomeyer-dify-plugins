@@ -1,0 +1,26 @@
+identity:
+  name: nex_entity_observe
+  author: studiomeyer
+  label:
+    en_US: Record entity observations
+description:
+  human:
+    en_US: Write observations about an entity in the knowledge graph. Supply the observation and entity
+      fields in Arguments.
+  llm: Write observations about an entity in the knowledge graph. Supply the observation and entity fields
+    in Arguments.
+parameters:
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object containing the exact MCP arguments documented by the Memory server guide.
+      Explicit fields override matching JSON keys. No required server fields are assumed.
+  llm_description: Optional JSON object containing the exact MCP arguments documented by the Memory server
+    guide. Explicit fields override matching JSON keys. No required server fields are assumed.
+extra:
+  python:
+    source: tools/nex_entity_observe.py

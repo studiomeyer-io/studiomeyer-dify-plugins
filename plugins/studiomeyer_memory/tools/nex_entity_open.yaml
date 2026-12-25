@@ -1,0 +1,33 @@
+identity:
+  name: nex_entity_open
+  author: studiomeyer
+  label:
+    en_US: Open entities
+description:
+  human:
+    en_US: Retrieve facts and relationships about named entities. Use Arguments for further options.
+  llm: Retrieve facts and relationships about named entities. Use Arguments for further options.
+parameters:
+- name: name
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Entity name
+  human_description:
+    en_US: Entity name.
+  llm_description: Entity name.
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object containing the exact MCP arguments documented by the Memory server guide.
+      Explicit fields override matching JSON keys. No required server fields are assumed.
+  llm_description: Optional JSON object containing the exact MCP arguments documented by the Memory server
+    guide. Explicit fields override matching JSON keys. No required server fields are assumed.
+extra:
+  python:
+    source: tools/nex_entity_open.py

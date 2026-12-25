@@ -1,0 +1,94 @@
+identity:
+  name: save_report
+  author: studiomeyer
+  label:
+    en_US: Save a report
+description:
+  human:
+    en_US: Create a report in the document archive. Use an explicit idempotency key to deduplicate repeat
+      workflow runs.
+  llm: Create a report in the document archive. Use an explicit idempotency key to deduplicate repeat
+    workflow runs.
+parameters:
+- name: title
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Title
+  human_description:
+    en_US: Report title.
+  llm_description: Report title.
+- name: content
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Content
+  human_description:
+    en_US: Report content as text or Markdown.
+  llm_description: Report content as text or Markdown.
+- name: collection
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Collection
+  human_description:
+    en_US: Archive collection.
+  llm_description: Archive collection.
+- name: project
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Project
+  human_description:
+    en_US: Project associated with the documents.
+  llm_description: Project associated with the documents.
+- name: language
+  type: select
+  required: false
+  form: llm
+  label:
+    en_US: Language
+  human_description:
+    en_US: Document or guide language.
+  llm_description: Document or guide language.
+  options:
+  - value: de
+    label:
+      en_US: de
+  - value: en
+    label:
+      en_US: en
+  - value: es
+    label:
+      en_US: es
+  - value: unknown
+    label:
+      en_US: unknown
+- name: idempotencyKey
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Idempotency key
+  human_description:
+    en_US: Stable operation key (8 to 200 characters). Leave blank to generate a unique key for this invocation.
+  llm_description: Stable operation key (8 to 200 characters). Leave blank to generate a unique key for
+    this invocation.
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object for additional fields in the documented tool schema (for example nested
+      metadata or derivedFrom where supported). Explicit fields override matching JSON keys.
+  llm_description: Optional JSON object for additional fields in the documented tool schema (for example
+    nested metadata or derivedFrom where supported). Explicit fields override matching JSON keys.
+extra:
+  python:
+    source: tools/save_report.py

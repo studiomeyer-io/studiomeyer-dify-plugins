@@ -1,0 +1,42 @@
+identity:
+  name: nex_session_start
+  author: studiomeyer
+  label:
+    en_US: Start a Memory session
+description:
+  human:
+    en_US: Start a Memory conversation and retrieve a briefing for the task.
+  llm: Start a Memory conversation and retrieve a briefing for the task.
+parameters:
+- name: focus
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Focus
+  human_description:
+    en_US: Task-specific briefing focus.
+  llm_description: Task-specific briefing focus.
+- name: project
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Project
+  human_description:
+    en_US: Project associated with the session.
+  llm_description: Project associated with the session.
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object containing the exact MCP arguments documented by the Memory server guide.
+      Explicit fields override matching JSON keys. No required server fields are assumed.
+  llm_description: Optional JSON object containing the exact MCP arguments documented by the Memory server
+    guide. Explicit fields override matching JSON keys. No required server fields are assumed.
+extra:
+  python:
+    source: tools/nex_session_start.py

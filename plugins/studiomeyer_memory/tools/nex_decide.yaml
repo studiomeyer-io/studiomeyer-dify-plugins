@@ -1,0 +1,35 @@
+identity:
+  name: nex_decide
+  author: studiomeyer
+  label:
+    en_US: Record or manage a decision
+description:
+  human:
+    en_US: Record or inspect decisions as supported by Memory. Supply the decision operation and fields
+      in Arguments.
+  llm: Record or inspect decisions as supported by Memory. Supply the decision operation and fields in
+    Arguments.
+parameters:
+- name: action
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Action
+  human_description:
+    en_US: Decision operation, as documented by Memory.
+  llm_description: Decision operation, as documented by Memory.
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object containing the exact MCP arguments documented by the Memory server guide.
+      Explicit fields override matching JSON keys. No required server fields are assumed.
+  llm_description: Optional JSON object containing the exact MCP arguments documented by the Memory server
+    guide. Explicit fields override matching JSON keys. No required server fields are assumed.
+extra:
+  python:
+    source: tools/nex_decide.py

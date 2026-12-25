@@ -1,0 +1,83 @@
+identity:
+  name: revise_report
+  author: studiomeyer
+  label:
+    en_US: Revise a report
+description:
+  human:
+    en_US: Save a new report revision using the current revision and state version to guard concurrent
+      changes.
+  llm: Save a new report revision using the current revision and state version to guard concurrent changes.
+parameters:
+- name: documentId
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Document ID
+  human_description:
+    en_US: Document UUID.
+  llm_description: Document UUID.
+- name: expectedRevision
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Expected revision ID
+  human_description:
+    en_US: UUID of the current revision returned by the archive.
+  llm_description: UUID of the current revision returned by the archive.
+- name: expectedStateVersion
+  type: number
+  required: true
+  form: llm
+  label:
+    en_US: Expected state version
+  human_description:
+    en_US: Current state version returned by the archive.
+  llm_description: Current state version returned by the archive.
+  precision: 0
+  min: 1
+  max: 9007199254740991
+- name: content
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Content
+  human_description:
+    en_US: Report content as text or Markdown.
+  llm_description: Report content as text or Markdown.
+- name: reason
+  type: string
+  required: true
+  form: llm
+  label:
+    en_US: Reason
+  human_description:
+    en_US: Reason for the report revision.
+  llm_description: Reason for the report revision.
+- name: idempotencyKey
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Idempotency key
+  human_description:
+    en_US: Stable operation key (8 to 200 characters). Leave blank to generate a unique key for this invocation.
+  llm_description: Stable operation key (8 to 200 characters). Leave blank to generate a unique key for
+    this invocation.
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object for additional fields in the documented tool schema (for example nested
+      metadata or derivedFrom where supported). Explicit fields override matching JSON keys.
+  llm_description: Optional JSON object for additional fields in the documented tool schema (for example
+    nested metadata or derivedFrom where supported). Explicit fields override matching JSON keys.
+extra:
+  python:
+    source: tools/revise_report.py

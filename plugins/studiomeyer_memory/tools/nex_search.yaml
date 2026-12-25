@@ -1,0 +1,42 @@
+identity:
+  name: nex_search
+  author: studiomeyer
+  label:
+    en_US: Search memory
+description:
+  human:
+    en_US: Retrieve relevant knowledge graph facts, decisions, learnings, or session context.
+  llm: Retrieve relevant knowledge graph facts, decisions, learnings, or session context.
+parameters:
+- name: query
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Search query
+  human_description:
+    en_US: Search question or topic.
+  llm_description: Search question or topic.
+- name: secondQuery
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Second query
+  human_description:
+    en_US: Optional second search phrasing.
+  llm_description: Optional second search phrasing.
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object containing the exact MCP arguments documented by the Memory server guide.
+      Explicit fields override matching JSON keys. No required server fields are assumed.
+  llm_description: Optional JSON object containing the exact MCP arguments documented by the Memory server
+    guide. Explicit fields override matching JSON keys. No required server fields are assumed.
+extra:
+  python:
+    source: tools/nex_search.py

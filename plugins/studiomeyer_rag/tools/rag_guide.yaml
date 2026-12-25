@@ -1,0 +1,86 @@
+identity:
+  name: rag_guide
+  author: studiomeyer
+  label:
+    en_US: Read archive guide
+description:
+  human:
+    en_US: Get server documentation about search, citations, writing, or the archive workflow.
+  llm: Get server documentation about search, citations, writing, or the archive workflow.
+parameters:
+- name: topic
+  type: select
+  required: false
+  form: llm
+  label:
+    en_US: Topic
+  human_description:
+    en_US: Guide topic.
+  llm_description: Guide topic.
+  options:
+  - value: quickstart
+    label:
+      en_US: quickstart
+  - value: workflow
+    label:
+      en_US: workflow
+  - value: search
+    label:
+      en_US: search
+  - value: citations
+    label:
+      en_US: citations
+  - value: writing
+    label:
+      en_US: writing
+  - value: uploads
+    label:
+      en_US: uploads
+  - value: privacy
+    label:
+      en_US: privacy
+  - value: limits
+    label:
+      en_US: limits
+  - value: troubleshooting
+    label:
+      en_US: troubleshooting
+  - value: tools
+    label:
+      en_US: tools
+  - value: all
+    label:
+      en_US: all
+- name: language
+  type: select
+  required: false
+  form: llm
+  label:
+    en_US: Language
+  human_description:
+    en_US: Document or guide language.
+  llm_description: Document or guide language.
+  options:
+  - value: de
+    label:
+      en_US: de
+  - value: en
+    label:
+      en_US: en
+  - value: es
+    label:
+      en_US: es
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object for additional fields in the documented tool schema (for example nested
+      metadata or derivedFrom where supported). Explicit fields override matching JSON keys.
+  llm_description: Optional JSON object for additional fields in the documented tool schema (for example
+    nested metadata or derivedFrom where supported). Explicit fields override matching JSON keys.
+extra:
+  python:
+    source: tools/rag_guide.py

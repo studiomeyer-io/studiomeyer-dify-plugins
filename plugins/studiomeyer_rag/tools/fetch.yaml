@@ -1,0 +1,84 @@
+identity:
+  name: fetch
+  author: studiomeyer
+  label:
+    en_US: Fetch a passage or document
+description:
+  human:
+    en_US: Retrieve a passage by passageId or a document by documentId, optionally at a specific revision.
+  llm: Retrieve a passage by passageId or a document by documentId, optionally at a specific revision.
+parameters:
+- name: passageId
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Passage ID
+  human_description:
+    en_US: Identifier of a passage from a search result.
+  llm_description: Identifier of a passage from a search result.
+- name: documentId
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Document ID
+  human_description:
+    en_US: Document UUID.
+  llm_description: Document UUID.
+- name: revisionId
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Revision ID
+  human_description:
+    en_US: Document revision UUID.
+  llm_description: Document revision UUID.
+- name: start
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Start
+  human_description:
+    en_US: Start character offset.
+  llm_description: Start character offset.
+  precision: 0
+  min: 0
+  max: 9007199254740991
+- name: maxChars
+  type: number
+  required: false
+  form: llm
+  label:
+    en_US: Maximum characters
+  human_description:
+    en_US: Maximum number of characters to return.
+  llm_description: Maximum number of characters to return.
+  precision: 0
+  min: 1
+  max: 64000
+- name: includeImage
+  type: boolean
+  required: false
+  form: llm
+  label:
+    en_US: Include image
+  human_description:
+    en_US: Include the associated image if available.
+  llm_description: Include the associated image if available.
+- name: arguments
+  type: string
+  required: false
+  form: llm
+  label:
+    en_US: Arguments
+  human_description:
+    en_US: Optional JSON object for additional fields in the documented tool schema (for example nested
+      metadata or derivedFrom where supported). Explicit fields override matching JSON keys.
+  llm_description: Optional JSON object for additional fields in the documented tool schema (for example
+    nested metadata or derivedFrom where supported). Explicit fields override matching JSON keys.
+extra:
+  python:
+    source: tools/fetch.py

@@ -1,0 +1,33 @@
+identity:
+  author: studiomeyer
+  name: studiomeyer_rag
+  label:
+    en_US: StudioMeyer RAG
+  description:
+    en_US: Search a document archive with citations, retrieve sources and save or revise reports.
+  icon: icon.svg
+  tags:
+  - rag
+  - search
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Archive service key
+    help:
+      en_US: Enter your StudioMeyer RAG API credential. It is sent only to rag.studiomeyer.io.
+    url: https://studiomeyer.io
+tools:
+- tools/search.yaml
+- tools/fetch.yaml
+- tools/list_documents.yaml
+- tools/save_report.yaml
+- tools/revise_report.yaml
+- tools/status.yaml
+- tools/outline.yaml
+- tools/grep.yaml
+- tools/rag_guide.yaml
+extra:
+  python:
+    source: provider/studiomeyer_rag.py
