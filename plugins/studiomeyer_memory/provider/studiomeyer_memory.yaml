@@ -4,7 +4,7 @@ identity:
   label:
     en_US: StudioMeyer Memory
   description:
-    en_US: Search and maintain a persistent knowledge graph of facts, relationships, decisions and learnings.
+    en_US: A brain for your AI. Connects your projects, people and decisions and catches contradictions across ChatGPT, Claude and more.
   icon: icon.svg
   tags:
   - search
