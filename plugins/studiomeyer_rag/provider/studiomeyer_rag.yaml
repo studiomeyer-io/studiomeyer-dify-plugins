@@ -4,7 +4,7 @@ identity:
   label:
     en_US: StudioMeyer RAG
   description:
-    en_US: Search a document archive with citations, retrieve sources and save or revise reports.
+    en_US: Ask your AI questions about your documents. StudioMeyer RAG searches whole documents and shows the original passage behind each answer.
   icon: icon.svg
   tags:
   - rag
